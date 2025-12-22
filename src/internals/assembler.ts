@@ -28,6 +28,7 @@ export function assembleFormula<Params extends FormulaParameters = FormulaParame
       case FormulaNodeType.BinaryOperation:   return visitBinaryOperation(node);
       case FormulaNodeType.Expression:        return visitExpression(node);
       case FormulaNodeType.FunctionCall:      return visitFunctionCall(node);
+      default: throw error(node, 'INVALID_NODE_TYPE', `Invalid node type: ${node.type}`);
     }
   }
 
@@ -36,13 +37,14 @@ export function assembleFormula<Params extends FormulaParameters = FormulaParame
   }
 
   function visitIdentifier(node: FormulaIdentifierNode): string {
-    return `params.${node.value}`;
+    return `new Decimal(params.${node.value})`;
   }
 
   function visitUnaryOperation(node: FormulaUnaryOperationNode): string {
     switch (node.operator) {
       case UnaryOperator.Plus:    return visitNode(node.operand);
       case UnaryOperator.Negate:  return `${visitNode(node.operand)}.negated()`;
+      default: throw error(node, 'INVALID_UNARY_OPERATOR', `Invalid unary operator: ${node.operator}`);
     }
   }
 
@@ -54,6 +56,7 @@ export function assembleFormula<Params extends FormulaParameters = FormulaParame
       case BinaryOperator.Divide:       return `${visitNode(node.left)}.div(${visitNode(node.right)})`;
       case BinaryOperator.Modulo:       return `${visitNode(node.left)}.mod(${visitNode(node.right)})`;
       case BinaryOperator.Exponentiate: return `${visitNode(node.left)}.pow(${visitNode(node.right)})`;
+      default: throw error(node, 'INVALID_BINARY_OPERATOR', `Invalid binary operator: ${node.operator}`);
     }
   }
 

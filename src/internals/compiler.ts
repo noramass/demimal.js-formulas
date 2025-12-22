@@ -17,7 +17,7 @@ import { BinaryOperator, UnaryOperator } from "../types/operators.ts";
 
 export function compileFormula<Params extends FormulaParameters>(node: FormulaNode): Formula<Params> {
 
-  function error(range: FormulaRange, code: string, message: string) {
+  function error(range: FormulaRange, message: string, code: string) {
     return new FormulaParseError(message, code, range);
   }
 
@@ -44,7 +44,6 @@ export function compileFormula<Params extends FormulaParameters>(node: FormulaNo
         case "number":    return new Decimal(variables[node.value]!);
         case "string":    return new Decimal(variables[node.value]!);
         case "bigint":    return new Decimal(variables[node.value]!);
-        case "object":    return new Decimal(String(variables[node.value]!));
         default:          throw error(node, `Variable ${JSON.stringify(node.value)} is not a valid decimal.`, 'INVALID_VARIABLE_TYPE');
       }
     };
@@ -66,6 +65,7 @@ export function compileFormula<Params extends FormulaParameters>(node: FormulaNo
       case BinaryOperator.Divide:       return (variables: Params) => visitNode(left)(variables).div(visitNode(right)(variables));
       case BinaryOperator.Modulo:       return (variables: Params) => visitNode(left)(variables).mod(visitNode(right)(variables));
       case BinaryOperator.Exponentiate: return (variables: Params) => visitNode(left)(variables).pow(visitNode(right)(variables));
+      default: throw error(node, `Unknown operator ${operator}`, 'UNKNOWN_OPERATOR');
     }
   }
 

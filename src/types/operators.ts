@@ -5,6 +5,8 @@ export enum BinaryOperator {
 	Divide        = "/",
 	Exponentiate  = "**",
 	Modulo        = "%",
+
+  MemberAccess  = ".",
 }
 
 export enum UnaryOperator {

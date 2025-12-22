@@ -3,7 +3,8 @@ import Decimal from "decimal.js";
 import { tokenizeFormula, parseFormula, compileFormula } from "src/entry/internals";
 
 function evaluate(formula: string, params: Record<string, unknown> = {}) {
-  const ast = parseFormula(tokenizeFormula(formula));
+  const tokens = tokenizeFormula(formula);
+  const ast = parseFormula(tokens);
   const fn = compileFormula(ast);
   return fn(params as any);
 }
@@ -17,6 +18,19 @@ describe("compiler", () => {
   it("handles unary negate", () => {
     const res = evaluate("2--2");
     expect(res.equals(new Decimal(4))).toBe(true);
+  });
+
+  it("supports common operations", () => {
+    expect(evaluate("1 + 1").toString()).toBe("2");
+    expect(evaluate("1 - 1").toString()).toBe("0");
+    expect(evaluate("1 * 2").toString()).toBe("2");
+    expect(evaluate("2 / 2").toString()).toBe("1");
+    expect(evaluate("2 % 2").toString()).toBe("0");
+    expect(evaluate("2 ** 3").toString()).toBe("8");
+  });
+
+  it("supports parentheses", () => {
+    expect(evaluate("(1 + 2) * 3").toString()).toBe("9");
   });
 
   it("supports variables of different primitive types", () => {

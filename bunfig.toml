@@ -1,0 +1,15 @@
+telemetry=false
+
+[run]
+bun=true
+
+[test]
+coverage = true
+coverageReporter = ["text", "lcov"]
+coveragePathIgnorePatterns = [
+    "tests/**",
+    "dist/**",
+    "node_modules/**",
+    ".idea/**",
+    "*.config.ts"
+]

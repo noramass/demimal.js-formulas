@@ -4,7 +4,7 @@
     "module": "preserve",
     "moduleResolution": "bundler",
     "target": "esnext",
-    "types": [],
+    "types": ["bun"],
 
     "sourceMap": true,
     "declaration": true,
@@ -33,7 +33,7 @@
 
     "baseUrl": ".",
     "paths": {
-      "src/*": ["./src/*"]
+      "src/*": ["./src/*"],
     }
   }
 }

@@ -81,7 +81,7 @@ export function parseFormula(tokens: FormulaToken[]): FormulaNode {
   function parseExpression(): FormulaNode {
     if (hasType(FormulaTokenType.ParenOpen)) {
       const opening = consume(FormulaTokenType.ParenOpen);
-      const body = parseAdditiveOperation();
+      const body = parseExpression();
       const closing = consume(FormulaTokenType.ParenClose);
       return createParenthesisExpressionNode(opening, closing, body);
     } else return parseAdditiveOperation();
@@ -138,7 +138,7 @@ export function parseFormula(tokens: FormulaToken[]): FormulaNode {
     return left;
   }
 
-  const root = parseExpression();
+  const root = parseAdditiveOperation();
   if (position !== tokens.length) throw error(`Unexpected token: ${tokens[position]!.value}`, 'INVALID_TOKEN');
   return root;
 }
