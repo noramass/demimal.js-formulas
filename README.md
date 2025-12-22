@@ -1,5 +1,8 @@
 # decimal.js-formulas
 
+[![Build](https://github.com/noramass/decimal.js-formulas/actions/workflows/release.yml/badge.svg)](https://github.com/noramass/decimal.js-formulas/actions/workflows/release.yml)
+[![codecov](https://codecov.io/gh/noramass/decimal.js-formulas/branch/main/graph/badge.svg)](https://codecov.io/gh/noramass/decimal.js-formulas)
+
 Lightweight formula parser and evaluator for Decimal.js. It tokenizes input, builds an AST, and either compiles to an evaluator function or assembles a function from generated code. Internals are exposed for advanced use.
 
 ## Install
