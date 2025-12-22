@@ -23,6 +23,17 @@
     "README.md"
   ],
 
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noramass/decimal.js-formulas.git"
+  },
+
+  "bugs": {
+    "url": "https://github.com/noramass/decimal.js-formulas/issues"
+  },
+
+  "homepage": "https://github.com/noramass/decimal.js-formulas#readme",
+
   "devDependencies": {
     "typescript": "^5",
     "tsup": "^8.5.1",
@@ -43,25 +54,18 @@
   "peerDependenciesMeta": {
     "decimal.js": { "optional": false }
   },
+
   "release": {
-    "branches": [
-      "main"
-    ],
+    "branches": ["main"],
     "plugins": [
       "@semantic-release/commit-analyzer",
       "@semantic-release/release-notes-generator",
       "@semantic-release/changelog",
       "@semantic-release/npm",
-      [
-        "@semantic-release/git",
-        {
-          "assets": [
-            "package.json",
-            "CHANGELOG.md"
-          ],
-          "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
-        }
-      ],
+      ["@semantic-release/git", {
+        "assets": ["package.json", "CHANGELOG.md"],
+        "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
+      }],
       "@semantic-release/github"
     ]
   }
