@@ -28,7 +28,7 @@ export function assembleFormula<Params extends FormulaParameters = FormulaParame
       case FormulaNodeType.BinaryOperation:   return visitBinaryOperation(node);
       case FormulaNodeType.Expression:        return visitExpression(node);
       case FormulaNodeType.FunctionCall:      return visitFunctionCall(node);
-      default: throw error(node, 'INVALID_NODE_TYPE', `Invalid node type: ${node.type}`);
+      default: throw error(node, 'INVALID_NODE_TYPE', `Invalid node type: ${(node as FormulaNode).type}`);
     }
   }
 
